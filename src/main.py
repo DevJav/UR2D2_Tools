@@ -5,8 +5,8 @@ from server import start_server
 
 # Constants
 GAME_NAME = "Ultimate_Racing_2D_2.exe"
-POINTER_OFFSET = 0x021AEAB8
-OFFSETS = [0x8, 0x68, 0x10, 0x48, 0x10, 0xEC0, 0x0]
+POINTER_OFFSET = 0x021B1AE8
+OFFSETS = [0x8, 0x68, 0x10, 0x48, 0x10, 0xED0]
 TRACK_DIVISIONS = [0.33, 0.66]
 TERMINAL_COLORS = {"YELLOW": "\033[93m", "GREEN": "\033[92m", "PURPLE": "\033[95m", "END": "\033[0m"}
 
@@ -20,7 +20,9 @@ memory_reader.resolve_pointer(OFFSETS)
 print("Successfully attached to game and resolved memory pointers.")
 
 # Start Flask server
+print("Starting Flask server...")
 start_server(lap_manager.lap_data)
+print("Flask server started on http://127.0.0.1:5000")
 
 # Wait for current lap to finish
 lap_manager.lap_number = int(memory_reader.read_double())
@@ -66,7 +68,7 @@ while True:
 
             lap_manager.reset_for_new_lap()
 
-        # Continuously update lap data
+        # Update lap data for overlay
         lap_manager.update_lap_data(time.time())
         time.sleep(0.001)
 
