@@ -34,7 +34,7 @@ Timing starts at the beginning of each lap and stops at the end. Minor timing di
 	```
 4. Launch the tool:
 	```
-	python launcher.py
+	python src/launcher.py
 	```
 
 *Start the game before running the tool, and enter Time Trial mode on a track.*

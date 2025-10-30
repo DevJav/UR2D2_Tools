@@ -27,7 +27,7 @@ class LapManager:
             base_dir = os.path.abspath(os.path.dirname(__file__))
         except NameError:
             base_dir = os.getcwd()
-        log_dir = os.path.join(base_dir, "log")
+        log_dir = os.path.join(base_dir, "../log")
         os.makedirs(log_dir, exist_ok=True)
 
         self.file_name = os.path.join(log_dir, f"lap_data_{launch_time_str}.csv")

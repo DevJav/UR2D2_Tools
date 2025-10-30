@@ -50,10 +50,10 @@ pygame.display.set_caption("UR2D2 Timing Overlay")
 try:
     import os
     base_dir = os.path.dirname(os.path.abspath(__file__))
-    font_regular_path = os.path.join(base_dir, "Formula1-Regular_web_0.ttf")
-    font_bold_path = os.path.join(base_dir, "Formula1-Bold_web_0.ttf")
-    font_wide_path = os.path.join(base_dir, "Formula1-Wide_web_0.ttf")
-    
+    font_regular_path = os.path.join(base_dir, "../resources/Formula1-Regular_web_0.ttf")
+    font_bold_path = os.path.join(base_dir, "../resources/Formula1-Bold_web_0.ttf")
+    font_wide_path = os.path.join(base_dir, "../resources/Formula1-Wide_web_0.ttf")
+
     font_small = pygame.font.Font(font_regular_path, SMALL_FONT_SIZE)
     font_medium = pygame.font.Font(font_bold_path, MEDIUM_FONT_SIZE)
     font_large = pygame.font.Font(font_wide_path, LARGE_FONT_SIZE)
