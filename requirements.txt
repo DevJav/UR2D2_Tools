@@ -1,3 +1,5 @@
 flask
 pymem
 pygame
+requests
+pywin32
