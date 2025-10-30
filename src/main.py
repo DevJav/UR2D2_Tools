@@ -17,6 +17,7 @@ lap_manager = LapManager(TRACK_DIVISIONS, TERMINAL_COLORS)
 # Attach to game and resolve memory pointers
 memory_reader.attach()
 memory_reader.resolve_pointer(OFFSETS)
+print("Successfully attached to game and resolved memory pointers.")
 
 # Start Flask server
 print("Starting Flask server...")
@@ -28,6 +29,8 @@ lap_manager.lap_number = int(memory_reader.read_double())
 print(f"Waiting for lap {lap_manager.lap_number + 1} to start...")
 while int(memory_reader.read_double()) == lap_manager.lap_number:
     time.sleep(0.001)
+
+print("Lap started!")
 
 lap_manager.lap_number += 1
 
