@@ -172,13 +172,24 @@ def format_time(seconds, show_sign=False):
     if seconds == float("inf") or seconds >= 9999:
         return "-.---"
     
+    abs_seconds = abs(seconds)
+    sign = ""
     if show_sign:
-        if abs(seconds) < 0.001:  # Very close to zero
+        if abs_seconds < 0.001:
             return "-.---"
-        sign = "+" if seconds > 0 else ""
-        return f"{sign}{seconds:.3f}"
+        if seconds > 0:
+            sign = "+"
+        elif seconds < 0:
+            sign = "-"
+        # zero delta: no sign
+    
+    if abs_seconds >= 60:
+        minutes = int(abs_seconds // 60)
+        secs = abs_seconds % 60
+        formatted = f"{minutes}:{secs:06.3f}"
     else:
-        return f"{seconds:.3f}"
+        formatted = f"{abs_seconds:.3f}"
+    return f"{sign}{formatted}"
 
 # Helper to get sector color (simple green/yellow)
 def get_sector_color(current, best):
@@ -274,13 +285,18 @@ def draw_overlay(surface, data):
             
             # Display delta
             delta_x = x_offset + int(120 * scale_factor)
-            
+            # If sector time >= 60s, move delta to same altitude as best time
+            if sector_time >= 60:
+                delta_y = time_y + int(28 * scale_factor)  # Same as best time
+            else:
+                delta_y = time_y + int(5 * scale_factor)
+
             # Show improvement delta if we have one stored
             if improvement_deltas[i] is not None:
                 # Show improvement delta (green) until next sector update
                 delta_text = format_time(improvement_deltas[i], show_sign=True)
                 draw_text_with_shadow(surface, delta_text, font_small, SECTOR_GREEN,
-                                    (delta_x, time_y + int(5 * scale_factor)))
+                                    (delta_x, delta_y))
             elif best_time < float("inf"):
                 # Show normal delta compared to best
                 delta = sector_time - best_time
@@ -288,7 +304,7 @@ def draw_overlay(surface, data):
                     delta_text = format_time(delta, show_sign=True)
                     delta_color = SECTOR_YELLOW if delta > 0 else SECTOR_GREEN
                     draw_text_with_shadow(surface, delta_text, font_small, delta_color,
-                                        (delta_x, time_y + int(5 * scale_factor)))
+                                        (delta_x, delta_y))
             
             # Show best time below
             best_text = f"Best: {format_time(best_time)}" if best_time < float("inf") else "Best: -.---"
