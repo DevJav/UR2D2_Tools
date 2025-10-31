@@ -44,5 +44,6 @@ Timing starts at the beginning of each lap and stops at the end. Minor timing di
 - Timing discrepancies, especially on the first lap (recommend slowing down on lap 1 for accuracy)
 - Pausing or exiting Time Trial mode may break the tool
 - Game updates may change memory addresses, requiring tool updates
+- Very long tracks, such as Schwarzwald, do not work properly. The variable used for tracking progress gets stuck at a certain value, so sector times cannot be recorded correctly.
 
 For issues, contact `despacito7` on the official UR2D2 Discord server.
